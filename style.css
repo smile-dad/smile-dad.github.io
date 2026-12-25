@@ -1,0 +1,204 @@
+/* Layout follows the U.S. National Park Service "Unigrid" brochures (Massimo Vignelli, 1977):
+   black title band, flat colour panels, full-bleed photographs, one sans-serif. */
+:root {
+  --black: #000;
+  --white: #fff;
+  --yellow: #f2cf68;   /* wall behind the portrait */
+  --blue: #1e407c;     /* Penn State */
+  --orange: #ff6a13;   /* Hankook Tire */
+  --edge: clamp(20px, 3vw, 48px);
+  --title: clamp(5.5rem, 15.5vw, 15rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font: 500 1.125rem/1.6 "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color: var(--black);
+  background: var(--white);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+picture { display: block; min-height: 0; }
+h1, h2, h3, strong { font-weight: 800; }
+h1, h2 { line-height: 1.12; letter-spacing: -0.07em; }
+.hello h2, .photos h2, .place, .label strong { margin-left: -0.03em; } /* optical left edge */
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--orange); outline-offset: 3px; }
+
+/* Black band */
+.band {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  column-gap: var(--edge);
+  align-items: start;
+  padding: clamp(16px, 1.8vw, 28px) var(--edge);
+  background: var(--black);
+  color: var(--white);
+}
+.band p, .band nav { padding-top: 0.15em; line-height: 1.5; }
+.band h1, .band h2 { margin: 0.08em 0 -0.1em -0.03em; line-height: 1; } /* centres the glyphs in the band */
+
+/* Cover */
+.cover { display: grid; grid-template-rows: auto minmax(320px, 1fr); height: 100vh; height: 100svh; }
+.cover h1 { font-size: var(--title); }
+.cover nav { display: grid; justify-items: start; }
+.cover nav a { text-decoration: none; }
+.cover nav a:hover { text-decoration: underline; }
+.cover img { object-position: 60% 50%; }
+
+/* Greeting */
+.hello {
+  display: grid;
+  grid-template-columns: 1fr 36%;
+  height: min(100vh, 62vw);
+  background: var(--yellow);
+}
+.hello-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding: clamp(28px, 4vw, 64px) var(--edge);
+}
+.hello h2 { font-size: clamp(2.6rem, 6.1vw, 6.5rem); }
+.hello-text p { font-size: clamp(1.35rem, 2vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
+.hello picture, .hello img { min-height: 0; }
+.hello img { object-position: 100% 50%; }
+
+/* Daughters */
+.band-section { display: block; }
+.band-section h2 { font-size: clamp(3.4rem, 8vw, 8rem); }
+.panels { display: grid; grid-template-columns: 1fr 1fr; }
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(400px, 40vw, 620px);
+  padding: clamp(24px, 2.6vw, 44px) var(--edge) clamp(28px, 3vw, 48px);
+}
+.panel-blue { background: var(--blue); color: var(--white); }
+.panel-orange { background: var(--orange); }
+.panel h3 { font-size: 1.375rem; letter-spacing: -0.03em; }
+.place {
+  margin-top: 0.35em;
+  font-size: clamp(2.3rem, 4.5vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.07em;
+}
+.fact { max-width: 24em; margin-top: 1.4em; font-size: clamp(1.2rem, 1.5vw, 1.5rem); }
+.site {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.site span { display: inline-block; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; line-height: 1.8; }
+.site:hover { text-decoration-thickness: 5px; }
+
+/* Photo rack: every photo is its own folded brochure, one or two panels wide */
+.photos { padding: clamp(48px, 6vw, 96px) var(--edge) clamp(64px, 8vw, 120px); }
+.photos h2 { font-size: clamp(2.2rem, 4.5vw, 4.75rem); margin-bottom: 0.7em; }
+.rack {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.4vw, 22px);
+  padding: 0;
+  list-style: none;
+}
+.rack .wide { grid-column: span 2; }
+.rack button {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  height: clamp(320px, 46vw, 780px);
+  padding: 0;
+  border: 0;
+  background: var(--black);
+  color: var(--white);
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  transition: transform 0.25s ease-out;
+}
+.rack img { min-height: 0; }
+.label { padding: clamp(10px, 1vw, 16px) clamp(12px, 1.2vw, 20px) clamp(12px, 1.2vw, 18px); }
+.label strong { display: block; font-size: clamp(1.6rem, 3.1vw, 3.1rem); line-height: 1.15; letter-spacing: -0.07em; }
+.label small { display: block; margin-top: 0.3em; font-size: clamp(0.875rem, 1.1vw, 1.0625rem); line-height: 1.35; }
+@media (hover: hover) { .rack button:hover { transform: translateY(-12px); } }
+
+/* Footer */
+.band-foot { display: flex; justify-content: space-between; align-items: center; }
+.band-foot p { padding: 0; }
+
+/* Full photo */
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--black); color: var(--white); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.viewer-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--edge); }
+.viewer-bar p { font-weight: 800; }
+.viewer-bar button { min-height: 44px; padding: 0 18px; border: 0; background: var(--white); color: var(--black); font: inherit; font-weight: 800; cursor: pointer; }
+.viewer img { object-fit: contain; }
+
+/* Phone: white page, one thing at a time. Only the name keeps the black band. */
+@media (max-width: 760px) {
+  :root { --edge: 24px; }
+
+  .cover { display: block; height: auto; }
+  .cover .band { display: block; padding-block: 14px; }
+  .cover h1 { font-size: 2.5rem; }
+  .cover .band p, .cover nav { display: none; }
+  .cover img { height: auto; aspect-ratio: 4 / 5; object-position: 50% 70%; }
+
+  .hello { display: flex; flex-direction: column-reverse; gap: 24px; height: auto; padding: 56px var(--edge) 0; background: none; }
+  .hello picture { width: 136px; }
+  .hello img { height: auto; aspect-ratio: 480 / 766; }
+  .hello-text { gap: 14px; padding: 0; }
+  .hello h2 { font-size: min(8.4vw, 2.5rem); line-height: 1.3; letter-spacing: -0.05em; }
+  .hello-text p { font-size: 1.125rem; font-weight: 500; }
+
+  .band-section { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } /* the greeting already says it */
+  .photos h2 { margin: 0 0 20px; font-size: 1.625rem; line-height: 1.3; letter-spacing: -0.04em; }
+  .panels { display: block; padding: 36px var(--edge) 0; }
+  .panel { display: block; min-height: 0; padding: 24px 0; border-top: 1px solid #ddd; background: none; color: var(--black); }
+  .panel h3 { font-size: 1rem; font-weight: 500; color: #666; }
+  .place { margin: 2px 0 0; font-size: 1.375rem; line-height: 1.4; letter-spacing: -0.04em; }
+  .fact { margin-top: 8px; font-size: 1.0625rem; line-height: 1.7; }
+  .site { display: inline-block; padding: 14px 0 6px; font-size: 1.125rem; color: var(--blue); letter-spacing: 0; }
+  .site br, .site span { display: none; }
+
+  .photos { padding: 48px 0 72px; }
+  .photos h2 { padding-inline: var(--edge); }
+  .rack {
+    display: flex;
+    gap: 14px;
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .rack::-webkit-scrollbar { display: none; }
+  .rack li { flex: 0 0 82%; scroll-snap-align: start; }
+  .rack button { display: flex; flex-direction: column-reverse; height: auto; background: none; color: var(--black); }
+  .rack picture { width: 100%; }
+  .rack img { height: auto; aspect-ratio: 4 / 5; }
+  .label { padding: 14px 0 0; }
+  .label strong { margin: 0; font-size: 1.125rem; line-height: 1.4; letter-spacing: -0.03em; }
+  .label small { margin-top: 0; font-size: 0.9375rem; color: #666; }
+
+  .band-foot { padding-block: 18px; font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover picture { overflow: hidden; }
+  .cover img { animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes settle { from { transform: scale(1.06); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rack button { transition: none; }
+}
