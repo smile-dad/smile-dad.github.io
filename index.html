@@ -19,17 +19,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <header class="cover">
   <div class="band">
     <h1>김성대</h1>
-    <p>두 딸의 아버지<br>설악산 울산바위 앞에서</p>
     <nav aria-label="페이지 안내">
-      <a href="#hello">인사말</a>
-      <a href="#daughters">두 딸</a>
+      <a href="#hello">소개</a>
       <a href="#photos">사진</a>
     </nav>
   </div>
@@ -41,32 +39,26 @@
 </header>
 
 <main>
-  <section class="hello" id="hello">
-    <div class="hello-text">
-      <h2>안녕하세요.<br>저는 김성대입니다.</h2>
-      <p>제게는 두 딸이 있습니다.</p>
-    </div>
-    <picture>
+  <section class="intro" id="hello">
+    <picture class="portrait">
       <source media="(max-width: 760px)" srcset="images/portrait-sm.webp">
       <img src="images/portrait.webp" width="627" height="1100" alt="노란 벽 앞에서 활짝 웃는 김성대">
     </picture>
-  </section>
-
-  <section id="daughters" aria-labelledby="daughters-title">
-    <div class="band band-section">
-      <h2 id="daughters-title">두 딸</h2>
+    <div class="greeting">
+      <h2>안녕하세요.<br>저는 김성대입니다.</h2>
+      <p>제게는 두 딸이 있습니다.</p>
     </div>
-    <div class="panels">
-      <article class="panel panel-blue">
+    <div class="daughters">
+      <article>
         <h3>큰딸</h3>
         <p class="place">미국 펜실베이니아</p>
-        <p class="fact">삼성전자에서 재직한 후, 지금은 미국 펜스테이트(Penn&nbsp;State)에서 석사 과정에 재학 중입니다.</p>
-        <a class="site" href="https://ijae.kim/">ijae.kim<br><span>큰딸 홈페이지 보기</span></a>
+        <p>삼성전자에서 재직한 후, 지금은 미국 펜스테이트(Penn&nbsp;State)에서 석사 과정에 재학 중입니다.</p>
+        <a href="https://ijae.kim/">ijae.kim</a>
       </article>
-      <article class="panel panel-orange">
+      <article>
         <h3>작은딸</h3>
         <p class="place">대전</p>
-        <p class="fact">한국타이어에 재직 중입니다.</p>
+        <p>한국타이어에 재직 중입니다.</p>
       </article>
     </div>
   </section>
@@ -94,7 +86,7 @@
         <span class="label"><strong>모래언덕</strong><small>분홍색 차 위에서</small></span>
         <picture>
           <source media="(max-width: 760px)" srcset="images/dunes-tall.webp">
-          <img src="images/dunes-sm.webp" width="1000" height="667" loading="lazy" style="object-position:62% 100%" alt="분홍색 차 위에 앉아 카메라를 가리키는 모습">
+          <img src="images/dunes.webp" width="2000" height="1333" loading="lazy" style="object-position:50% 100%" alt="분홍색 차 위에 앉아 카메라를 가리키는 모습">
         </picture>
       </button></li>
       <li><button type="button" data-full="images/outing.webp">
